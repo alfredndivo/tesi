@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatBot - WhatsApp Style</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #0d1b2a 0%, #1a2a3a 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 900px;
+            height: 90vh;
+            max-height: 800px;
+            background: #0f1419;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .chat-header {
+            background: linear-gradient(135deg, #10a37f 0%, #0d8659 100%);
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(16, 163, 127, 0.3);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #10a37f;
+            font-size: 18px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-info h2 {
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .header-info p {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 16px;
+            color: white;
+            font-size: 20px;
+        }
+
+        .header-actions button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .header-actions button:hover {
+            transform: scale(1.1);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            gap: 8px;
+            padding: 8px 16px;
+            background: #1a1f2e;
+            border-bottom: 1px solid #2a3f4e;
+        }
+
+        .quick-action-btn {
+            background: #10a37f;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quick-action-btn:hover {
+            background: #0d8659;
+            transform: translateY(-1px);
+        }
+
+        /* Message Reactions */
+        .message-reactions {
+            display: none;
+            position: absolute;
+            bottom: -30px;
+            left: 10px;
+            background: #1a1f2e;
+            border: 1px solid #2a3f4e;
+            border-radius: 12px;
+            padding: 4px;
+            gap: 4px;
+        }
+
+        .message:hover .message-reactions {
+            display: flex;
+        }
+
+        .reaction-btn {
+            background: none;
+            border: none;
+            color: #10a37f;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 2px;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .reaction-btn:hover {
+            background: rgba(16, 163, 127, 0.2);
+        }
+
+        /* Message Status */
+        .message-status {
+            font-size: 10px;
+            margin-left: 8px;
+            opacity: 0.6;
+        }
+
+        /* Search Bar */
+        .search-container {
+            display: none;
+            padding: 8px 16px;
+            background: #1a1f2e;
+            border-bottom: 1px solid #2a3f4e;
+        }
+
+        .search-input {
+            width: 100%;
+            background: #0f1419;
+            border: 1px solid #2a3f4e;
+            border-radius: 20px;
+            padding: 8px 12px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #10a37f;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #1a1f2e;
+            border: 1px solid #2a3f4e;
+            border-radius: 20px;
+            padding: 4px;
+            cursor: pointer;
+        }
+
+        .theme-toggle span {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle.dark .sun {
+            background: #10a37f;
+            transform: translateX(0);
+        }
+
+        .theme-toggle.light .moon {
+            background: #10a37f;
+            transform: translateX(20px);
+        }
+
+        /* Settings Panel */
+        .settings-panel {
+            display: none;
+            position: absolute;
+            top: 60px;
+            right: 20px;
+            background: #1a1f2e;
+            border: 1px solid #2a3f4e;
+            border-radius: 12px;
+            padding: 16px;
+            min-width: 200px;
+            z-index: 1000;
+        }
+
+        .settings-panel h3 {
+            color: white;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .setting-item label {
+            color: #e0e7ff;
+            font-size: 14px;
+        }
+
+        .setting-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+        }
+
+        .setting-item select {
+            background: #0f1419;
+            border: 1px solid #2a3f4e;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        /* Export Modal */
+        .export-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .export-content {
+            background: #1a1f2e;
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .export-content h3 {
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        .export-textarea {
+            width: 100%;
+            height: 200px;
+            background: #0f1419;
+            border: 1px solid #2a3f4e;
+            border-radius: 8px;
+            color: white;
+            padding: 12px;
+            font-family: monospace;
+            font-size: 12px;
+            resize: none;
+        }
+
+        .export-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .export-btn {
+            flex: 1;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .export-btn.copy {
+            background: #10a37f;
+            color: white;
+        }
+
+        .export-btn.download {
+            background: #2a3f4e;
+            color: white;
+        }
+
+        .export-btn.close {
+            background: #dc3545;
+            color: white;
+        }
+
+        /* Messages Area */
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #0f1419;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: #1a1f2e;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #10a37f;
+            border-radius: 3px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb:hover {
+            background: #0d8659;
+        }
+
+        .message-group {
+            display: flex;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-group.user {
+            justify-content: flex-end;
+        }
+
+        .message-group.bot {
+            justify-content: flex-start;
+        }
+
+        .message {
+            max-width: 65%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            word-wrap: break-word;
+            font-size: 14px;
+            line-height: 1.4;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .user .message {
+            background: linear-gradient(135deg, #10a37f 0%, #0d8659 100%);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .bot .message {
+            background: #1a1f2e;
+            color: #e0e7ff;
+            border-bottom-left-radius: 4px;
+            border: 1px solid #2a3f4e;
+        }
+
+        .message-time {
+            font-size: 11px;
+            margin-top: 4px;
+            opacity: 0.7;
+        }
+
+        /* Typing Indicator */
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 10px 14px;
+            background: #1a1f2e;
+            border-radius: 12px;
+            border-bottom-left-radius: 4px;
+            border: 1px solid #2a3f4e;
+            width: fit-content;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10a37f;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                opacity: 0.3;
+                transform: translateY(0);
+            }
+            30% {
+                opacity: 1;
+                transform: translateY(-8px);
+            }
+        }
+
+        /* Input Area */
+        .chat-input-area {
+            padding: 12px 16px;
+            background: #1a1f2e;
+            border-top: 1px solid #2a3f4e;
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        .input-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            background: #0f1419;
+            border: 1px solid #2a3f4e;
+            border-radius: 24px;
+            padding: 0 12px;
+            transition: all 0.2s;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: #10a37f;
+            box-shadow: 0 0 0 2px rgba(16, 163, 127, 0.1);
+        }
+
+        .chat-input {
+            flex: 1;
+            background: none;
+            border: none;
+            outline: none;
+            padding: 10px 8px;
+            color: white;
+            font-size: 14px;
+            resize: none;
+            max-height: 100px;
+            font-family: inherit;
+        }
+
+        .chat-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .attachment-btn {
+            background: none;
+            border: none;
+            color: #10a37f;
+            cursor: pointer;
+            font-size: 18px;
+            transition: transform 0.2s;
+        }
+
+        .attachment-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #10a37f 0%, #0d8659 100%);
+            border: none;
+            color: white;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(16, 163, 127, 0.2);
+        }
+
+        .send-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(16, 163, 127, 0.3);
+        }
+
+        .send-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Welcome Message */
+        .welcome-message {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 40px 20px;
+        }
+
+        .welcome-icon {
+            font-size: 48px;
+        }
+
+        .welcome-message h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .welcome-message p {
+            font-size: 14px;
+        }
+
+        /* Light Theme */
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #e9ecef;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --accent: #007bff;
+            --accent-dark: #0056b3;
+            --border: #dee2e6;
+        }
+
+        /* Blue Theme */
+        [data-theme="blue"] {
+            --bg-primary: #0a1929;
+            --bg-secondary: #1a365d;
+            --bg-tertiary: #2d3748;
+            --text-primary: #e2e8f0;
+            --text-secondary: #a0aec0;
+            --accent: #3182ce;
+            --accent-dark: #2c5282;
+            --border: #4a5568;
+        }
+
+        /* Apply theme variables */
+        [data-theme="light"] .chat-container {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        [data-theme="light"] .chat-header {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+        }
+
+        [data-theme="light"] .chat-messages {
+            background: var(--bg-secondary);
+        }
+
+        [data-theme="light"] .message-group.user .message {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+        }
+
+        [data-theme="light"] .message-group.bot .message {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        [data-theme="light"] .chat-input-area,
+        [data-theme="light"] .quick-actions,
+        [data-theme="light"] .search-container {
+            background: var(--bg-tertiary);
+            border-color: var(--border);
+        }
+
+        [data-theme="light"] .input-wrapper {
+            background: var(--bg-primary);
+            border-color: var(--border);
+        }
+
+        [data-theme="light"] .chat-input {
+            color: var(--text-primary);
+        }
+
+        [data-theme="light"] .chat-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        [data-theme="blue"] .chat-container {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        [data-theme="blue"] .chat-header {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+        }
+
+        [data-theme="blue"] .chat-messages {
+            background: var(--bg-secondary);
+        }
+
+        [data-theme="blue"] .message-group.user .message {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+        }
+
+        [data-theme="blue"] .message-group.bot .message {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        [data-theme="blue"] .chat-input-area,
+        [data-theme="blue"] .quick-actions,
+        [data-theme="blue"] .search-container {
+            background: var(--bg-tertiary);
+            border-color: var(--border);
+        }
+
+        [data-theme="blue"] .input-wrapper {
+            background: var(--bg-primary);
+            border-color: var(--border);
+        }
+
+        [data-theme="blue"] .chat-input {
+            color: var(--text-primary);
+        }
+
+        [data-theme="blue"] .chat-input::placeholder {
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Theme Toggle -->
+        <div class="theme-toggle dark" id="themeToggle">
+            <span class="sun">☀️</span>
+            <span class="moon">🌙</span>
+        </div>
+
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="header-left">
+                <div class="avatar">C</div>
+                <div class="header-info">
+                    <h2>ChatBot Assistant</h2>
+                    <p id="botStatus">Active now</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="searchBtn" title="Search">🔍</button>
+                <button id="settingsBtn" title="Settings">⚙️</button>
+                <button id="exportBtn" title="Export Chat">📤</button>
+                <button id="clearBtn" title="Clear Chat">🗑️</button>
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-container" id="searchContainer">
+            <input type="text" class="search-input" id="searchInput" placeholder="Search messages...">
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <button class="quick-action-btn" onclick="sendQuickMessage('Hello!')">👋 Hello</button>
+            <button class="quick-action-btn" onclick="sendQuickMessage('How are you?')">🤔 How are you?</button>
+            <button class="quick-action-btn" onclick="sendQuickMessage('Tell me a joke')">😄 Joke</button>
+            <button class="quick-action-btn" onclick="sendQuickMessage('What time is it?')">🕐 Time</button>
+        </div>
+
+        <!-- Messages Area -->
+        <div class="chat-messages" id="chatMessages">
+            <div class="welcome-message">
+                <div class="welcome-icon">💬</div>
+                <h1>Welcome to ChatBot</h1>
+                <p>Start a conversation to get assistance with anything you need!</p>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="chat-input-area">
+            <div class="input-wrapper">
+                <input 
+                    type="text" 
+                    id="chatInput" 
+                    class="chat-input" 
+                    placeholder="Message ChatBot..."
+                    autocomplete="off"
+                >
+                <button class="attachment-btn" title="Attach file">📎</button>
+            </div>
+            <button class="send-btn" id="sendBtn" title="Send">➤</button>
+        </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div class="settings-panel" id="settingsPanel">
+        <h3>Settings</h3>
+        <div class="setting-item">
+            <label>Sound Notifications</label>
+            <input type="checkbox" id="soundEnabled" checked>
+        </div>
+        <div class="setting-item">
+            <label>Typing Indicator</label>
+            <input type="checkbox" id="typingEnabled" checked>
+        </div>
+        <div class="setting-item">
+            <label>Message Reactions</label>
+            <input type="checkbox" id="reactionsEnabled" checked>
+        </div>
+        <div class="setting-item">
+            <label>Response Speed</label>
+            <select id="responseSpeed">
+                <option value="fast">Fast</option>
+                <option value="normal" selected>Normal</option>
+                <option value="slow">Slow</option>
+            </select>
+        </div>
+        <div class="setting-item">
+            <label>Theme</label>
+            <select id="themeSelect">
+                <option value="dark" selected>Dark</option>
+                <option value="light">Light</option>
+                <option value="blue">Blue</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="export-modal" id="exportModal">
+        <div class="export-content">
+            <h3>Export Chat</h3>
+            <textarea class="export-textarea" id="exportTextarea" readonly></textarea>
+            <div class="export-buttons">
+                <button class="export-btn copy" onclick="copyToClipboard()">📋 Copy</button>
+                <button class="export-btn download" onclick="downloadChat()">💾 Download</button>
+                <button class="export-btn close" onclick="closeExportModal()">✕ Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendBtn');
+
+        // New elements
+        const searchBtn = document.getElementById('searchBtn');
+        const searchContainer = document.getElementById('searchContainer');
+        const searchInput = document.getElementById('searchInput');
+        const settingsBtn = document.getElementById('settingsBtn');
+        const settingsPanel = document.getElementById('settingsPanel');
+        const exportBtn = document.getElementById('exportBtn');
+        const exportModal = document.getElementById('exportModal');
+        const exportTextarea = document.getElementById('exportTextarea');
+        const clearBtn = document.getElementById('clearBtn');
+        const themeToggle = document.getElementById('themeToggle');
+        const botStatus = document.getElementById('botStatus');
+
+        // Settings
+        let soundEnabled = localStorage.getItem('soundEnabled') !== 'false';
+        let typingEnabled = localStorage.getItem('typingEnabled') !== 'false';
+        let reactionsEnabled = localStorage.getItem('reactionsEnabled') !== 'false';
+        let responseSpeed = localStorage.getItem('responseSpeed') || 'normal';
+        let currentTheme = localStorage.getItem('theme') || 'dark';
+
+        // Message history
+        let messageHistory = JSON.parse(localStorage.getItem('chatHistory')) || [];
+        let messageCounter = parseInt(localStorage.getItem('messageCounter')) || 0;
+
+        // Intelligent chatbot responses
+        function getBotResponse(userMessage) {
+            const message = userMessage.toLowerCase();
+
+            // Greetings
+            if (message.includes('hello') || message.includes('hi') || message.includes('hey') || message.includes('good morning') || message.includes('good afternoon') || message.includes('good evening')) {
+                const greetings = [
+                    "Hello! How can I help you today?",
+                    "Hi there! What can I do for you?",
+                    "Hey! Great to see you. What's on your mind?",
+                    "Greetings! How may I assist you?"
+                ];
+                return greetings[Math.floor(Math.random() * greetings.length)];
+            }
+
+            // How are you
+            if (message.includes('how are you') || message.includes('how do you do') || message.includes('how\'s it going')) {
+                const responses = [
+                    "I'm doing great, thank you for asking! How about you?",
+                    "I'm excellent! Ready to help you with anything you need.",
+                    "I'm fantastic! What's on your mind today?"
+                ];
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
+
+            // Name questions
+            if (message.includes('your name') || message.includes('who are you') || message.includes('what are you')) {
+                return "I'm ChatBot Assistant, your friendly AI companion! I'm here to help you with questions, provide information, and have great conversations.";
+            }
+
+            // Weather
+            if (message.includes('weather') || message.includes('rain') || message.includes('sunny') || message.includes('temperature')) {
+                const weatherResponses = [
+                    "I don't have access to current weather data, but I can suggest checking a weather app or website for the most accurate information!",
+                    "For weather updates, I'd recommend checking your local weather service or a weather app. They have the most current data!",
+                    "I'm not connected to weather services right now, but I can help you understand weather patterns or climate information!"
+                ];
+                return weatherResponses[Math.floor(Math.random() * weatherResponses.length)];
+            }
+
+            // Time/Date
+            if (message.includes('time') || message.includes('date') || message.includes('day') || message.includes('today')) {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+                const dateString = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+                return `It's currently ${timeString} on ${dateString}.`;
+            }
+
+            // Help/About
+            if (message.includes('help') || message.includes('what can you do') || message.includes('commands') || message.includes('features')) {
+                return "I can help you with many things! I can answer questions, provide information, tell you the time, have conversations, and assist with various topics. Just ask me anything!";
+            }
+
+            // Thanks/Gratitude
+            if (message.includes('thank') || message.includes('thanks') || message.includes('appreciate')) {
+                const thanksResponses = [
+                    "You're very welcome! Happy to help!",
+                    "My pleasure! Let me know if you need anything else.",
+                    "Glad I could assist! Is there anything else I can help with?"
+                ];
+                return thanksResponses[Math.floor(Math.random() * thanksResponses.length)];
+            }
+
+            // Goodbye
+            if (message.includes('bye') || message.includes('goodbye') || message.includes('see you') || message.includes('later')) {
+                const goodbyeResponses = [
+                    "Goodbye! Have a great day!",
+                    "See you later! Take care!",
+                    "Farewell! Don't hesitate to come back if you need help."
+                ];
+                return goodbyeResponses[Math.floor(Math.random() * goodbyeResponses.length)];
+            }
+
+            // Programming/Tech questions
+            if (message.includes('code') || message.includes('programming') || message.includes('javascript') || message.includes('html') || message.includes('css') || message.includes('python') || message.includes('arduino') || message.includes('esp32')) {
+                const techResponses = [
+                    "That's a great topic! I can help you with programming concepts, syntax, and best practices. What specific question do you have?",
+                    "Programming is fascinating! Whether it's web development, embedded systems, or general coding questions, I'm here to help!",
+                    "I love talking about code! Feel free to ask me about programming languages, frameworks, or development tips."
+                ];
+                return techResponses[Math.floor(Math.random() * techResponses.length)];
+            }
+
+            // Fun/Entertainment
+            if (message.includes('joke') || message.includes('funny') || message.includes('laugh')) {
+                const jokes = [
+                    "Why don't scientists trust atoms? Because they make up everything! 😄",
+                    "Why did the computer go to the doctor? It had a virus! 🦠",
+                    "What do you call a fake noodle? An impasta! 🍝"
+                ];
+                return jokes[Math.floor(Math.random() * jokes.length)];
+            }
+
+            // Food
+            if (message.includes('food') || message.includes('eat') || message.includes('hungry') || message.includes('recipe') || message.includes('cook')) {
+                const foodResponses = [
+                    "Food is always a great topic! What's your favorite cuisine or dish?",
+                    "I'm getting hungry just thinking about it! Do you have a favorite recipe you'd like to share?",
+                    "Cooking and food are wonderful! I can help you brainstorm meal ideas or discuss different cuisines."
+                ];
+                return foodResponses[Math.floor(Math.random() * foodResponses.length)];
+            }
+
+            // Learning/Education
+            if (message.includes('learn') || message.includes('study') || message.includes('school') || message.includes('education')) {
+                return "Learning is a lifelong journey! What subject are you interested in exploring? I can help you understand concepts, suggest resources, or discuss various topics.";
+            }
+
+            // Default responses for unrecognized input
+            const defaultResponses = [
+                "That's interesting! Can you tell me more about that?",
+                "I'd love to hear more about what you're thinking. Could you elaborate?",
+                "That's a great topic! What specifically would you like to know?",
+                "I'm intrigued! Can you give me more details?",
+                "That's something I haven't thought about before. Tell me more!",
+                "Sounds fascinating! What are your thoughts on this?",
+                "I appreciate you sharing that with me. Is there anything specific you'd like to discuss about it?"
+            ];
+
+            return defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
+        }
+
+        function getRandomDelay() {
+            const speeds = { fast: 300, normal: 1000, slow: 2000 };
+            const baseDelay = speeds[responseSpeed] || 1000;
+            return Math.random() * baseDelay + baseDelay * 0.5;
+        }
+
+        function formatTime() {
+            const now = new Date();
+            return now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+        }
+
+        function addMessage(text, isUser, id = null, reactions = []) {
+            // Clear welcome message if first message
+            const welcome = chatMessages.querySelector('.welcome-message');
+            if (welcome) {
+                welcome.remove();
+            }
+
+            const messageId = id || `msg_${++messageCounter}`;
+            const messageGroup = document.createElement('div');
+            messageGroup.className = `message-group ${isUser ? 'user' : 'bot'}`;
+            messageGroup.dataset.id = messageId;
+
+            const message = document.createElement('div');
+            message.className = 'message';
+            message.textContent = text;
+
+            // Add reactions if enabled
+            if (reactionsEnabled && reactions.length > 0) {
+                const reactionsDiv = document.createElement('div');
+                reactionsDiv.className = 'message-reactions';
+                reactions.forEach(reaction => {
+                    const reactionBtn = document.createElement('button');
+                    reactionBtn.className = 'reaction-btn';
+                    reactionBtn.textContent = reaction;
+                    reactionBtn.onclick = () => toggleReaction(messageId, reaction);
+                    reactionsDiv.appendChild(reactionBtn);
+                });
+                message.appendChild(reactionsDiv);
+            }
+
+            const timeDiv = document.createElement('div');
+            timeDiv.className = 'message-time';
+            timeDiv.textContent = formatTime();
+
+            // Add message status for user messages
+            if (isUser) {
+                const statusDiv = document.createElement('span');
+                statusDiv.className = 'message-status';
+                statusDiv.textContent = '✓✓';
+                timeDiv.appendChild(statusDiv);
+            }
+
+            messageGroup.appendChild(message);
+            messageGroup.appendChild(timeDiv);
+            chatMessages.appendChild(messageGroup);
+
+            // Scroll to bottom
+            setTimeout(() => {
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 0);
+
+            // Save to history
+            const messageData = {
+                id: messageId,
+                text: text,
+                isUser: isUser,
+                timestamp: new Date().toISOString(),
+                reactions: reactions
+            };
+            messageHistory.push(messageData);
+            localStorage.setItem('chatHistory', JSON.stringify(messageHistory));
+            localStorage.setItem('messageCounter', messageCounter);
+
+            return messageId;
+        }
+
+        // Load message history on page load
+        function loadMessageHistory() {
+            messageHistory.forEach(msg => {
+                const messageGroup = document.createElement('div');
+                messageGroup.className = `message-group ${msg.isUser ? 'user' : 'bot'}`;
+                messageGroup.dataset.id = msg.id;
+
+                const message = document.createElement('div');
+                message.className = 'message';
+                message.textContent = msg.text;
+
+                const timeDiv = document.createElement('div');
+                timeDiv.className = 'message-time';
+                timeDiv.textContent = new Date(msg.timestamp).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+
+                if (msg.isUser) {
+                    const statusDiv = document.createElement('span');
+                    statusDiv.className = 'message-status';
+                    statusDiv.textContent = '✓✓';
+                    timeDiv.appendChild(statusDiv);
+                }
+
+                messageGroup.appendChild(message);
+                messageGroup.appendChild(timeDiv);
+                chatMessages.appendChild(messageGroup);
+            });
+        }
+
+        // Sound notification
+        function playSound(type) {
+            if (!soundEnabled) return;
+            // Create audio context for notification sounds
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            if (type === 'message') {
+                oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                oscillator.frequency.setValueAtTime(600, audioContext.currentTime + 0.1);
+            }
+
+            gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.3);
+        }
+
+        // Toggle reaction
+        function toggleReaction(messageId, reaction) {
+            const messageData = messageHistory.find(msg => msg.id === messageId);
+            if (!messageData) return;
+
+            const reactionIndex = messageData.reactions.indexOf(reaction);
+            if (reactionIndex > -1) {
+                messageData.reactions.splice(reactionIndex, 1);
+            } else {
+                messageData.reactions.push(reaction);
+            }
+
+            localStorage.setItem('chatHistory', JSON.stringify(messageHistory));
+            // Update UI
+            location.reload(); // Simple refresh to update reactions
+        }
+
+        // Search messages
+        function searchMessages(query) {
+            const messages = document.querySelectorAll('.message-group');
+            messages.forEach(msg => {
+                const text = msg.querySelector('.message').textContent.toLowerCase();
+                if (text.includes(query.toLowerCase())) {
+                    msg.style.display = 'flex';
+                    msg.style.background = 'rgba(16, 163, 127, 0.1)';
+                } else {
+                    msg.style.display = 'none';
+                }
+            });
+        }
+
+        // Clear search
+        function clearSearch() {
+            const messages = document.querySelectorAll('.message-group');
+            messages.forEach(msg => {
+                msg.style.display = 'flex';
+                msg.style.background = 'none';
+            });
+        }
+
+        // Theme switching
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            currentTheme = theme;
+
+            // Update theme toggle button
+            themeToggle.className = `theme-toggle ${theme}`;
+        }
+
+        // Export chat
+        function exportChat() {
+            const exportData = messageHistory.map(msg => {
+                const time = new Date(msg.timestamp).toLocaleString();
+                const sender = msg.isUser ? 'You' : 'ChatBot';
+                return `[${time}] ${sender}: ${msg.text}`;
+            }).join('\n\n');
+
+            exportTextarea.value = exportData;
+            exportModal.style.display = 'flex';
+        }
+
+        // Copy to clipboard
+        function copyToClipboard() {
+            exportTextarea.select();
+            document.execCommand('copy');
+            alert('Chat copied to clipboard!');
+        }
+
+        // Download chat
+        function downloadChat() {
+            const data = exportTextarea.value;
+            const blob = new Blob([data], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `chat-export-${new Date().toISOString().split('T')[0]}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Clear chat
+        function clearChat() {
+            if (confirm('Are you sure you want to clear all messages?')) {
+                chatMessages.innerHTML = `
+                    <div class="welcome-message">
+                        <div class="welcome-icon">💬</div>
+                        <h1>Welcome to ChatBot</h1>
+                        <p>Start a conversation to get assistance with anything you need!</p>
+                    </div>
+                `;
+                messageHistory = [];
+                localStorage.removeItem('chatHistory');
+                localStorage.setItem('messageCounter', 0);
+                messageCounter = 0;
+            }
+        }
+
+        // Send quick message
+        function sendQuickMessage(message) {
+            chatInput.value = message;
+            sendMessage();
+        }
+
+        // Update bot status
+        function updateBotStatus(status) {
+            botStatus.textContent = status;
+        }
+
+        function showTypingIndicator() {
+            const messageGroup = document.createElement('div');
+            messageGroup.className = 'message-group bot';
+            messageGroup.id = 'typingIndicator';
+
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'typing-indicator';
+            typingDiv.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+
+            messageGroup.appendChild(typingDiv);
+            chatMessages.appendChild(messageGroup);
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const typing = document.getElementById('typingIndicator');
+            if (typing) {
+                typing.remove();
+            }
+        }
+
+        function sendMessage() {
+            const text = chatInput.value.trim();
+
+            if (text === '') return;
+
+            // Add user message
+            addMessage(text, true);
+            chatInput.value = '';
+
+            // Play sound
+            playSound('message');
+
+            // Update bot status
+            updateBotStatus('Typing...');
+
+            // Show typing indicator
+            if (typingEnabled) {
+                setTimeout(() => {
+                    showTypingIndicator();
+
+                    // Simulate bot response delay
+                    setTimeout(() => {
+                        removeTypingIndicator();
+                        const botResponse = getBotResponse(text);
+                        addMessage(botResponse, false);
+                        playSound('message');
+                        updateBotStatus('Active now');
+                    }, getRandomDelay());
+                }, 300);
+            } else {
+                // Simulate bot response delay
+                setTimeout(() => {
+                    const botResponse = getBotResponse(text);
+                    addMessage(botResponse, false);
+                    playSound('message');
+                    updateBotStatus('Active now');
+                }, getRandomDelay());
+            }
+        }
+
+        // Event listeners
+        sendBtn.addEventListener('click', sendMessage);
+
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // Auto-expand input on multi-line
+        chatInput.addEventListener('input', () => {
+            chatInput.style.height = 'auto';
+            chatInput.style.height = Math.min(chatInput.scrollHeight, 100) + 'px';
+        });
+
+        // Search functionality
+        searchBtn.addEventListener('click', () => {
+            searchContainer.style.display = searchContainer.style.display === 'block' ? 'none' : 'block';
+            if (searchContainer.style.display === 'block') {
+                searchInput.focus();
+            } else {
+                clearSearch();
+            }
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            if (e.target.value.trim() === '') {
+                clearSearch();
+            } else {
+                searchMessages(e.target.value);
+            }
+        });
+
+        // Settings panel
+        settingsBtn.addEventListener('click', () => {
+            settingsPanel.style.display = settingsPanel.style.display === 'block' ? 'none' : 'block';
+        });
+
+        // Settings controls
+        document.getElementById('soundEnabled').addEventListener('change', (e) => {
+            soundEnabled = e.target.checked;
+            localStorage.setItem('soundEnabled', soundEnabled);
+        });
+
+        document.getElementById('typingEnabled').addEventListener('change', (e) => {
+            typingEnabled = e.target.checked;
+            localStorage.setItem('typingEnabled', typingEnabled);
+        });
+
+        document.getElementById('reactionsEnabled').addEventListener('change', (e) => {
+            reactionsEnabled = e.target.checked;
+            localStorage.setItem('reactionsEnabled', reactionsEnabled);
+        });
+
+        document.getElementById('responseSpeed').addEventListener('change', (e) => {
+            responseSpeed = e.target.value;
+            localStorage.setItem('responseSpeed', responseSpeed);
+        });
+
+        document.getElementById('themeSelect').addEventListener('change', (e) => {
+            setTheme(e.target.value);
+        });
+
+        // Export functionality
+        exportBtn.addEventListener('click', exportChat);
+
+        // Clear chat
+        clearBtn.addEventListener('click', clearChat);
+
+        // Theme toggle
+        themeToggle.addEventListener('click', () => {
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            setTheme(newTheme);
+        });
+
+        // Close panels when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!settingsBtn.contains(e.target) && !settingsPanel.contains(e.target)) {
+                settingsPanel.style.display = 'none';
+            }
+        });
+
+        // Initialize settings
+        document.getElementById('soundEnabled').checked = soundEnabled;
+        document.getElementById('typingEnabled').checked = typingEnabled;
+        document.getElementById('reactionsEnabled').checked = reactionsEnabled;
+        document.getElementById('responseSpeed').value = responseSpeed;
+        document.getElementById('themeSelect').value = currentTheme;
+
+        // Close export modal
+        function closeExportModal() {
+            exportModal.style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        exportModal.addEventListener('click', (e) => {
+            if (e.target === exportModal) {
+                closeExportModal();
+            }
+        });
+    </script>
+</body>
+</html>

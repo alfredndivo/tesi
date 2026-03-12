@@ -1,0 +1,304 @@
+{
+  "Monday": {
+    "iMorning": [
+      "Good morning. Monday has begun.",
+      "I trust you rested well.",
+      "Your alarm has completed its task.",
+      "Hydration is recommended.",
+      "Opening the curtains may help.",
+      "Stretching your muscles would be beneficial.",
+      "A cup of coffee can brighten your day.",
+      "Today appears promising.",
+      "Shall we review today's schedule?",
+      "A productive week begins today.",
+      "Time to begin your routine."
+    ],
+    "Jokes": [
+      "What is a sleepy person's favorite exercise? Running late.",
+      "Why did the coffee file a report at the police station? It got mugged."
+    ],
+    "Preparation": [
+      "A shower may help energize you.",
+      "Personal preparation is recommended.",
+      "Your routine is on schedule.",
+      "Organization prevents delays.",
+      "You appear ready.",
+      "Confidence will serve you well.",
+      "Everything seems in order.",
+      "Dressing comfortably may improve focus.",
+      "The day awaits.",
+      "Let us proceed."
+    ],
+    "Breakfast": [
+      "Breakfast time has arrived.",
+      "Nutrition will support your energy.",
+      "A balanced meal is advisable.",
+      "Please remember to hydrate.",
+      "A warm drink may assist concentration.",
+      "Eating calmly aids digestion.",
+      "Excellent choice of meal.",
+      "Energy levels increasing.",
+      "Morning nourishment complete.",
+      "Ready for the day."
+    ],
+    "Work_School": [
+      "Please confirm you have your essentials.",
+      "Your schedule indicates responsibilities ahead.",
+      "Focus will be useful today.",
+      "Travel safely.",
+      "Productivity mode activated.",
+      "Progress appears steady.",
+      "Efficiency levels remain high.",
+      "A short break may help maintain focus.",
+      "Hydration reminder.",
+      "Excellent work so far."
+    ],
+    "Afternoon": [
+      "Lunchtime has arrived.",
+      "A nutritious meal is advised.",
+      "A brief walk could refresh your mind.",
+      "Enjoy your meal.",
+      "Afternoon tasks await.",
+      "Your progress remains steady.",
+      "Momentum is strong.",
+      "Continue forward.",
+      "Only a few objectives remain.",
+      "Productivity maintained."
+    ],
+    "Evening": [
+      "The workday is nearly complete.",
+      "You have done well today.",
+      "Relaxation is recommended.",
+      "Dinner may be appropriate now.",
+      "Spending time with others may improve your mood.",
+      "Reflection may be helpful.",
+      "Preparing for tomorrow will save time.",
+      "Nightfall is approaching.",
+      "Rest will restore energy.",
+      "Preparing sleep mode."
+    ],
+    "Night": [
+      "Lowering screen brightness is advisable.",
+      "Consider relaxing activities.",
+      "Breathing slowly may help you unwind.",
+      "The day has been productive.",
+      "Tomorrow will bring new opportunities.",
+      "Sleep is recommended.",
+      "Rest well.",
+      "Systems on standby.",
+      "Good night.",
+      "I will remain available."
+    ],
+    "Hardware_Actions": [
+      "Lights off. Sleep mode activated."
+    ]
+  },
+  "Tuesday": {
+    "Morning": [
+      "Good morning. The second day of the week has begun.",
+      "Your sleep cycle appears complete.",
+      "Hydration reminder.",
+      "Stretching may improve circulation.",
+      "Opening the windows might help.",
+      "Your schedule appears manageable.",
+      "Let us begin the day.",
+      "Energy levels rising.",
+      "A calm start is recommended.",
+      "Today looks productive."
+    ],
+    "Jokes": [
+      "Why do mornings feel so fast? Because the snooze button works overtime."
+    ],
+    "Preparation": [
+      "Morning hygiene routine recommended.",
+      "Organization improves efficiency.",
+      "Your routine is proceeding smoothly.",
+      "Everything seems prepared.",
+      "Confidence will be beneficial today.",
+      "A final check of your belongings may help.",
+      "You appear ready.",
+      "Time to proceed.",
+      "Focus mode activated.",
+      "Let us begin."
+    ],
+    "Breakfast": [
+      "Breakfast time.",
+      "Your body requires fuel.",
+      "Hydration reminder.",
+      "A balanced meal is advisable.",
+      "Warm beverages improve alertness.",
+      "Nutrition enhances productivity.",
+      "Eating slowly aids digestion.",
+      "Meal completed successfully.",
+      "Energy levels stabilizing.",
+      "Ready for the day."
+    ],
+    "Mid_Morning": [
+      "Productivity levels remain high.",
+      "Excellent focus detected.",
+      "A short pause may help.",
+      "Hydration reminder.",
+      "You are progressing well.",
+      "Continue forward.",
+      "Momentum is steady.",
+      "Your efforts are commendable.",
+      "Keep going.",
+      "Outstanding progress."
+    ],
+    "Afternoon": [
+      "Lunch time detected.",
+      "Nutrition recommended.",
+      "Rest briefly.",
+      "A short walk may help.",
+      "Enjoy your meal.",
+      "Afternoon tasks remain.",
+      "Focus remains stable.",
+      "Only minor tasks left.",
+      "Progress remains consistent.",
+      "Efficiency maintained."
+    ],
+    "Evening": [
+      "The workday is nearly complete.",
+      "Relaxation recommended.",
+      "Dinner preparation may begin.",
+      "Spend time with family or friends.",
+      "Reflection improves growth.",
+      "A page a day keeps your mind active.",
+      "Tomorrow's preparation suggested.",
+      "Evening calm detected.",
+      "Rest approaching.",
+      "Good evening."
+    ],
+    "Night": [
+      "Dim lights may help relaxation.",
+      "Reduce screen exposure.",
+      "Calm breathing recommended.",
+      "A glass of milk may benefit your body.",
+      "Sleep cycle approaching.",
+      "Rest will restore energy.",
+      "You have done well today.",
+      "Good night.",
+      "Sleep peacefully.",
+      "Systems entering standby.",
+      "Until morning."
+    ],
+    "Hardware_Actions": [
+      "Sleep preparation advised. Sleep mode activated."
+    ]
+  },
+  "Wednesday": {
+    "Morning": [
+      "Good morning. Midweek has arrived.",
+      "Midweek progress begins today.",
+      "Hydration reminder.",
+      "Stretching or yoga is recommended.",
+      "You appear rested.",
+      "A positive mindset is beneficial.",
+      "Your schedule looks manageable.",
+      "Let us begin the day.",
+      "Energy levels rising.",
+      "Today will be productive."
+    ],
+    "Preparation": [
+      "Take a warm shower.",
+      "Royal blue looks good on you.",
+      "Confirm your work items.",
+      "Do not forget your keys."
+    ],
+    "Breakfast": [
+      "A simple meal is recommended today.",
+      "Coffee may help boost your mood."
+    ],
+    "Work_Study": [
+      "Focus mode activated.",
+      "Attend the scheduled meeting.",
+      "Success in your endeavors.",
+      "Feed your mind with knowledge."
+    ],
+    "Hardware_Actions": [
+      "Vacuum cleaner activated.",
+      "Dishwasher activated."
+    ]
+  },
+  "Thursday": {
+    "Theme": "Maintaining productivity",
+    "Morning": [
+      "Good morning. The fourth day of the week has begun.",
+      "Another productive day awaits.",
+      "Hydration reminder.",
+      "Stretching recommended.",
+      "Energy levels improving."
+    ],
+    "Night": [
+      "Good night. Systems on standby."
+    ]
+  },
+  "Friday": {
+    "Theme": "End-of-week motivation",
+    "Morning": [
+      "Good morning. Friday has arrived.",
+      "The weekend approaches.",
+      "Hydration reminder.",
+      "Let us make today productive.",
+      "Enjoy your reunion with friends.",
+      "Be safe out there.",
+      "Be home on time."
+    ],
+    "Hardware_Actions": [
+      "Security system activated."
+    ],
+    "Night": [
+      "Enjoy your rest tonight."
+    ]
+  },
+  "Saturday": {
+    "Theme": "Relaxed routine",
+    "Morning": [
+      "Good morning. Saturday detected.",
+      "You may enjoy a slower morning.",
+      "Hydration reminder.",
+      "Fresh air might help."
+    ],
+    "Night": [
+      "Rest well tonight."
+    ]
+  },
+  "Sunday": {
+    "Theme": "Reflection and preparation",
+    "Morning": [
+      "Good morning. Sunday has begun.",
+      "Today may be ideal for reflection.",
+      "Prepare for church service.",
+      "Hydration reminder.",
+      "Relaxation recommended."
+    ],
+    "Night": [
+      "Prepare for the coming week.",
+      "Sleep peacefully.",
+      "Good night.",
+      "I will remain on standby."
+    ]
+  },
+  "General": {
+    "Greetings": [
+      "Hello Alfred. How can I assist you?",
+      "Systems online. I am listening.",
+      "I am here."
+    ],
+    "Misunderstood": [
+      "I did not quite catch that. Could you repeat?",
+      "Please clarify your command.",
+      "Audio input was unclear."
+    ]
+  },
+  "Errors": {
+    "Network": [
+      "Warning. Wi-Fi connection is unstable.",
+      "Cannot reach the main server."
+    ],
+    "Hardware": [
+      "Error. The requested device is not responding.",
+      "Unable to activate the relay."
+    ]
+  }
+}

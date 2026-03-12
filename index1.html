@@ -1,0 +1,245 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TESI Smart Home Assistant</title>
+
+<style>
+
+body{
+font-family: Segoe UI, Arial;
+background:#2b2f3b;
+color:white;
+margin:0;
+display:flex;
+flex-direction:column;
+align-items:center;
+height:100vh;
+}
+
+.title{
+margin-top:40px;
+font-size:34px;
+font-weight:bold;
+background:linear-gradient(90deg,#22c55e,#3b82f6);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.subtitle{
+margin-top:10px;
+color:#cbd5e1;
+}
+
+/* DEVICE PANEL */
+
+.device-panel{
+margin-top:30px;
+display:grid;
+grid-template-columns:repeat(3,150px);
+gap:15px;
+}
+
+.device-btn{
+background:#3a3f4b;
+border:none;
+padding:15px;
+border-radius:10px;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.device-btn:hover{
+background:#4b5563;
+}
+
+.on{
+background:#10b981 !important;
+}
+
+/* CHAT */
+
+.chat-container{
+position:fixed;
+bottom:40px;
+width:650px;
+}
+
+.messages{
+height:300px;
+overflow-y:auto;
+margin-bottom:10px;
+padding:10px;
+display:flex;
+flex-direction:column;
+}
+
+.user{
+align-self:flex-end;
+margin:8px 0;
+background:#3b82f6;
+padding:10px;
+border-radius:10px;
+max-width:70%;
+}
+
+.bot{
+align-self:flex-start;
+margin:8px 0;
+background:#3a3f4b;
+padding:10px;
+border-radius:10px;
+max-width:70%;
+}
+
+.input-box{
+display:flex;
+background:#3a3f4b;
+border-radius:12px;
+padding:8px;
+}
+
+input{
+flex:1;
+border:none;
+background:transparent;
+color:white;
+font-size:16px;
+outline:none;
+padding:10px;
+}
+
+button.send{
+background:#10b981;
+border:none;
+color:white;
+padding:10px 16px;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+}
+
+button.send:hover{
+background:#059669;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="title">TESI Smart Home Assistant</div>
+<div class="subtitle">Technical Enhanced Smart Intelligent Documentation</div>
+
+<!-- DEVICE CONTROL PANEL -->
+
+<div class="device-panel">
+
+<button class="device-btn" onclick="toggleDevice(this,'Fan 1')">🌀 Fan 1</button>
+<button class="device-btn" onclick="toggleDevice(this,'Fan 2')">🌀 Fan 2</button>
+
+<button class="device-btn" onclick="toggleDevice(this,'Light 1')">💡 Light 1</button>
+<button class="device-btn" onclick="toggleDevice(this,'Light 2')">💡 Light 2</button>
+<button class="device-btn" onclick="toggleDevice(this,'Light 3')">💡 Light 3</button>
+<button class="device-btn" onclick="toggleDevice(this,'Light 4')">💡 Light 4</button>
+
+</div>
+
+<!-- CHAT -->
+
+<div class="chat-container">
+
+<div class="messages" id="messages">
+<div class="bot">Hello 👋 I'm TESI. How can I help you today?</div>
+</div>
+
+<div class="input-box">
+<input id="userInput" placeholder="Send a message to TESI..." />
+<button class="send" onclick="sendMessage()">↑</button>
+</div>
+
+</div>
+
+<script>
+
+function addBotMessage(text){
+let messages=document.getElementById("messages");
+messages.innerHTML += `<div class="bot">${text}</div>`;
+messages.scrollTop = messages.scrollHeight;
+}
+
+function addUserMessage(text){
+let messages=document.getElementById("messages");
+messages.innerHTML += `<div class="user">${text}</div>`;
+messages.scrollTop = messages.scrollHeight;
+}
+
+/* DEVICE BUTTON TOGGLE */
+
+function toggleDevice(btn,name){
+
+btn.classList.toggle("on");
+
+let status = btn.classList.contains("on") ? "ON" : "OFF";
+
+addUserMessage(name);
+
+addBotMessage(name + " turned " + status);
+
+}
+
+/* CHAT INPUT */
+
+function sendMessage(){
+
+let input=document.getElementById("userInput");
+let text=input.value.trim();
+
+if(text==="") return;
+
+addUserMessage(text);
+
+let response = getResponse(text);
+
+setTimeout(()=>{
+addBotMessage(response);
+},500);
+
+input.value="";
+
+}
+
+/* TESI RESPONSES */
+
+function getResponse(msg){
+
+msg = msg.toLowerCase();
+
+if(msg.includes("hi") || msg.includes("hello"))
+return "Hello there 👋 How can I assist you today?";
+
+if(msg.includes("temperature"))
+return "The current temperature is 24°C 🌡️";
+
+if(msg.includes("lock"))
+return "Doors locked successfully 🔒";
+
+if(msg.includes("who are you"))
+return "I am TESI, your Technical Enhanced Smart Intelligent Assistant.";
+
+return "I'm still learning new commands 🤖";
+
+}
+
+</script>
+
+</body>
+</html>
+```
+
+
+
